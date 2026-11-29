@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>ITEL IESS-05K10N — 3D Flow &amp; Install Guide</title>
+  <link rel="manifest" href="/manifest.json" />
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #1e293b;
+      --border: #283548;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #0ea5e9;
+      --primary-fg: #ffffff;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+    }
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-2: #e2e8f0;
+      --border: #cbd5e1;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+      --primary-fg: #ffffff;
+      --amber: #d97706;
+      --emerald: #059669;
+      --rose: #e11d48;
+      --shadow: 0 8px 20px -5px rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Mobile-First Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+    }
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+      flex-shrink: 0;
+    }
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      overflow-x: auto;
+      padding-top: 4px;
+    }
+    @media (min-width: 768px) {
+      .nav-tabs { width: auto; padding-top: 0; }
+    }
+    .tab-btn {
+      flex: 1 0 auto;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    /* Telemetry Strip */
+    .telemetry {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    @media (min-width: 768px) {
+      .telemetry { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    }
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .stat-label { color: var(--muted); }
+    .stat-val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; }
+
+    /* Horizontal Scrollable Control Bars on Mobile */
+    .ctrl-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .ctrl-row::-webkit-scrollbar { display: none; }
+    .pill-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 36px;
+    }
+    .pill-btn.active-cam {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .pill-amber { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border-color: rgba(245, 158, 11, 0.45); }
+    [data-theme="light"] .pill-amber { color: #b45309; }
+    .pill-emerald { background: rgba(16, 185, 129, 0.16); color: #34d399; border-color: rgba(16, 185, 129, 0.45); }
+    [data-theme="light"] .pill-emerald { color: #047857; }
+    .pill-sky { background: rgba(14, 165, 233, 0.16); color: #38bdf8; border-color: rgba(14, 165, 233, 0.45); }
+    [data-theme="light"] .pill-sky { color: #0369a1; }
+    .pill-rose { background: rgba(244, 63, 94, 0.16); color: #fb7185; border-color: rgba(244, 63, 94, 0.45); }
+    [data-theme="light"] .pill-rose { color: #be123c; }
+
+    /* 3D Viewport */
+    .viewport-wrap {
+      position: relative;
+      width: 100%;
+      height: 58vh;
+      min-height: 380px;
+      max-height: 620px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .viewport-wrap.fullscreen-3d {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      max-height: none;
+      z-index: 100;
+      border-radius: 0;
+    }
+    #glCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    #glCanvas:active { cursor: grabbing; }
+
+    /* Projected 3D Pin Callouts */
+    #pinsLayer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .pin-badge {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.45);
+      transition: opacity 0.15s ease;
+    }
+    .pin-badge::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      transform: translateX(-50%);
+      border-width: 5px 5px 0 5px;
+      border-style: solid;
+      border-color: var(--pin-bg, #0284c7) transparent transparent transparent;
+    }
+
+    /* One-Handed On-Screen Zoom Buttons (Great for Mobile!) */
+    .zoom-pad {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 10;
+    }
+    .zoom-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      opacity: 0.92;
+    }
+
+    /* Legend & Inspector Bar below or overlaid */
+    .legend-bar {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: var(--card);
+      opacity: 0.92;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 9px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+      max-width: calc(100% - 65px);
+      pointer-events: none;
+    }
+    .swatch {
+      display: inline-block;
+      width: 11px;
+      height: 6px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .inspector-banner {
+      margin-top: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+    .inspector-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .inspector-title { font-weight: 700; font-size: 13px; color: var(--primary); }
+    .inspector-tag { font-size: 11px; color: var(--muted); font-family: monospace; }
+
+    /* Step Cards Grid */
+    .cards-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (min-width: 640px) { .cards-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .cards-4 { grid-template-columns: repeat(4, 1fr); } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .card-click { cursor: pointer; transition: border-color 0.15s ease, transform 0.1s ease; }
+    .card-click:active { transform: scale(0.99); }
+    .card-click:hover { border-color: var(--primary); }
+
+    /* Guide & 2D Diagram Styles */
+    .section-title { font-size: 18px; font-weight: 700; margin: 18px 0 10px; }
+    .alert {
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    .alert-danger { background: rgba(244, 63, 94, 0.10); border-color: rgba(244, 63, 94, 0.45); }
+    .alert-warn { background: rgba(245, 158, 11, 0.10); border-color: rgba(245, 158, 11, 0.45); }
+    .alert-info { background: rgba(14, 165, 233, 0.10); border-color: rgba(14, 165, 233, 0.45); }
+    .alert h3 { margin: 0 0 6px; font-size: 14px; }
+    .alert ul { margin: 4px 0 0; padding-left: 18px; }
+    .alert li { margin-bottom: 5px; }
+
+    .diagram-frame {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      overflow-x: auto;
+    }
+    .diagram-frame img {
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+
+    /* Interactive Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .check-item.done {
+      opacity: 0.68;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: #10b981;
+      flex-shrink: 0;
+    }
+    .check-title { font-weight: 700; font-size: 14px; margin-bottom: 3px; }
+    .check-desc { color: var(--muted); font-size: 13px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; background: var(--card-2); }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--card-2);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Mobile-Friendly Navigation Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="pulse-dot"></span>
+        <span>ITEL IESS-05K10N Guide</span>
+      </div>
+      <button id="btnTheme" class="theme-btn" aria-label="Toggle Light or Dark Theme">☀ Light Mode</button>
+      <nav class="nav-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="view3d">🧊 3D Connection Flow</button>
+        <button class="tab-btn" data-tab="view2d">📐 2D Diagram</button>
+        <button class="tab-btn" data-tab="viewGuide">✅ Step-by-Step Checklist</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================================================================== -->
+    <!-- TAB 1: INTERACTIVE 3D WEBGL CONNECTION FLOW                        -->
+    <!-- ================================================================== -->
+    <section id="view3d" class="view-panel active">
+
+      <!-- Real-Time Circuit Telemetry -->
+      <div class="telemetry">
+        <div class="stat-pill">
+          <span class="stat-label">Solar PV</span>
+          <span id="statPv" class="stat-val" style="color: var(--amber);">0W (OFF)</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Grid / NEPA</span>
+          <span id="statGrid" class="stat-val" style="color: var(--primary);">230V ON</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Battery</span>
+          <span id="statSoc" class="stat-val" style="color: var(--emerald);">64%</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">220V Load</span>
+          <span id="statLoad" class="stat-val">145W / 500W</span>
+        </div>
+      </div>
+
+      <!-- Guided Camera Presets (Swipe horizontally on phone) -->
+      <div class="ctrl-row" aria-label="Camera Presets">
+        <button data-cam="overview" class="pill-btn cam-btn active-cam">Full System</button>
+        <button data-cam="panel" class="pill-btn cam-btn">1. Panel MC4s</button>
+        <button data-cam="breaker" class="pill-btn cam-btn">2. Breaker Box</button>
+        <button data-cam="inputs" class="pill-btn cam-btn">3. PV &amp; AC In</button>
+        <button data-cam="outputs" class="pill-btn cam-btn">4. 220V Out</button>
+      </div>
+
+      <!-- Interactive Circuit Switches -->
+      <div class="ctrl-row" aria-label="Circuit Switches">
+        <button id="btnBreaker" class="pill-btn pill-rose">CHNT Breaker: OFF (DOWN)</button>
+        <button id="btnSun" class="pill-btn pill-amber">☀ Sun: ON</button>
+        <button id="btnLid" class="pill-btn pill-sky">Box Lid: OPEN</button>
+        <button id="btnGrid" class="pill-btn pill-sky">Grid AC: ON</button>
+        <button id="btnAcOut" class="pill-btn pill-emerald">Tank AC: ON</button>
+        <button id="btnSurge" class="pill-btn pill-rose">⚡ Test Surge</button>
+        <button id="btnPins" class="pill-btn">Pins: ON</button>
+      </div>
+
+      <!-- 3D WebGL Canvas + Touch Controls -->
+      <div class="viewport-wrap" id="viewportWrap">
+        <canvas id="glCanvas"></canvas>
+        <div id="pinsLayer"></div>
+
+        <!-- Wire Color Legend -->
+        <div class="legend-bar">
+          <span><i class="swatch" style="background:#dc2626;"></i>DC+ (Red)</span>
+          <span><i class="swatch" style="background:#334155;border:1px solid #94a3b8;"></i>DC- (Black)</span>
+          <span><i class="swatch" style="background:#10b981;"></i>Earth (⏚)</span>
+          <span><i class="swatch" style="background:#0ea5e9;"></i>220V AC</span>
+        </div>
+
+        <!-- One-Handed Phone Zoom / Fullscreen Controls -->
+        <div class="zoom-pad">
+          <button id="btnFs" class="zoom-btn" title="Toggle Fullscreen">⛶</button>
+          <button id="btnZoomIn" class="zoom-btn" title="Zoom In">+</button>
+          <button id="btnZoomOut" class="zoom-btn" title="Zoom Out">−</button>
+          <button id="btnResetCam" class="zoom-btn" title="Reset Camera">↺</button>
+        </div>
+      </div>
+
+      <!-- Contextual Terminal Inspector -->
+      <div class="inspector-banner">
+        <div class="inspector-head">
+          <span id="inspBadge" class="inspector-title">Full System Overview</span>
+          <span id="inspStep" class="inspector-tag">1-Finger Orbit • 2-Finger Pinch/Pan</span>
+        </div>
+        <div id="inspBody">
+          Tap <strong>CHNT Breaker: OFF → ON</strong> above to flip the blue DC breaker handle UP and watch solar power flow from the 420W roof panel into your ITEL Power Tank!
+        </div>
+      </div>
+
+      <!-- 4 Quick-Jump Wire Trace Cards -->
+      <div class="cards-4">
+        <div class="card card-click" data-cam-card="panel">
+          <div style="font-weight:700;color:var(--amber);margin-bottom:4px;">1. Roof Panel → Breaker Top</div>
+          <div style="color:var(--muted);font-size:12.5px;">Unclip the short adapter from the panel back. Run your long black cable from Panel <strong>(-)</strong> &amp; <strong>(+)</strong> indoors into <strong>Top-Left [-]</strong> &amp; <strong>Top-Right [+]</strong> of the CHNT breaker.</div>
+        </div>
+        <div class="card card-click" data-cam-card="breaker">
+          <div style="font-weight:700;color:var(--primary);margin-bottom:4px;">2. Breaker Bottom → Red SPD</div>
+          <div style="color:var(--muted);font-size:12.5px;">Left pole stays <strong>(-)</strong> and Right pole stays <strong>(+)</strong> straight down. Bridge short jumpers from Breaker Bottom to <strong>DC+</strong> (left) &amp; <strong>DC-</strong> (right) of the red Posmith SPD, plus Earth on <strong>⏚</strong>.</div>
+        </div>
+        <div class="card card-click" data-cam-card="inputs">
+          <div style="font-weight:700;color:var(--emerald);margin-bottom:4px;">3. Breaker Bottom → PV IN</div>
+          <div style="color:var(--muted);font-size:12.5px;">Screw bare <strong>Red (+)</strong> &amp; <strong>Black (-)</strong> ends of your cut ITEL PV cable into Breaker Bottom-Right (+) &amp; Bottom-Left (-), and plug the 2-pin connector into <strong>PV IN</strong>.</div>
+        </div>
+        <div class="card card-click" data-cam-card="outputs">
+          <div style="font-weight:700;color:#a78bfa;margin-bottom:4px;">4. Grid AC &amp; 500W Loads</div>
+          <div style="color:var(--muted);font-size:12.5px;">Plug the 3-pin UK cord from your wall socket into <strong>AC IN</strong>. Press the front-right <strong>AC ON/OFF</strong> button, wait 30s, then flip the CHNT DC breaker <strong>ON</strong>!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- TAB 2: 2D WIRING DIAGRAM & QUICK TERMINAL REFERENCE                -->
+    <!-- ================================================================== -->
+    <section id="view2d" class="view-panel">
+      <div class="alert alert-info">
+        <h3>📱 Tip on Mobile: Pinch or Scroll Horizontally to Inspect Every Terminal</h3>
+        <div>Tap the image below to open the full-resolution diagram directly if you want maximum zoom while standing next to your white breaker box.</div>
+      </div>
+
+      <div class="diagram-frame">
+        <a href="/assets/wiring_diagram.png" target="_blank" rel="noopener">
+          <img src="/assets/wiring_diagram.png" alt="Complete ITEL IESS-05K10N Solar and Breaker Box Wiring Diagram" />
+        </a>
+      </div>
+
+      <h2 class="section-title">Quick Screw-Terminal Cheat Sheet</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Device inside White Box / Unit</th>
+              <th>Screw / Port</th>
+              <th>What Connects Here</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>CHNT NB1-63DC</strong> (Left, Blue)</td>
+              <td><strong>Top-Left</strong> <code>[-]</code></td>
+              <td><strong>Solar Panel Negative (-)</strong> incoming from roof</td>
+            </tr>
+            <tr>
+              <td><strong>CHNT NB1-63DC</strong> (Left, Blue)</td>
+              <td><strong>Top-Right</strong> <code>[+]</code></td>
+              <td><strong>Solar Panel Positive (+)</strong> incoming from roof</td>
+            </tr>
+            <tr>
+              <td><strong>CHNT NB1-63DC</strong> (Left, Blue)</td>
+              <td><strong>Bottom-Left</strong> <code>(- OUT)</code></td>
+              <td><strong>Black (-) wire</strong> of cut ITEL PV cable + <strong>Black jumper</strong> to SPD <code>DC-</code></td>
+            </tr>
+            <tr>
+              <td><strong>CHNT NB1-63DC</strong> (Left, Blue)</td>
+              <td><strong>Bottom-Right</strong> <code>(+ OUT)</code></td>
+              <td><strong>Red (+) wire</strong> of cut ITEL PV cable + <strong>Red jumper</strong> to SPD <code>DC+</code></td>
+            </tr>
+            <tr>
+              <td><strong>Posmith PSM-1 SPD</strong> (Right, Red)</td>
+              <td><strong>Top-Left</strong> <code>DC+</code></td>
+              <td><strong>Red jumper wire</strong> from CHNT Breaker Bottom-Right <code>(+ OUT)</code></td>
+            </tr>
+            <tr>
+              <td><strong>Posmith PSM-1 SPD</strong> (Right, Red)</td>
+              <td><strong>Top-Right</strong> <code>DC-</code></td>
+              <td><strong>Black jumper wire</strong> from CHNT Breaker Bottom-Left <code>(- OUT)</code></td>
+            </tr>
+            <tr>
+              <td><strong>Posmith PSM-1 SPD</strong> (Right, Red)</td>
+              <td><strong>Bottom</strong> <code>⏚ Earth</code></td>
+              <td><strong>Green/Yellow Earth wire</strong> to Ground Rod / House Earth</td>
+            </tr>
+            <tr>
+              <td><strong>Small 2-Screw Brass Bar</strong> (Side of White Box)</td>
+              <td>Brass Strip</td>
+              <td><strong style="color:var(--rose);">NEVER connect DC+ &amp; DC- here!</strong> (Solid metal = dead short! Leave empty or use for Earth only)</td>
+            </tr>
+            <tr>
+              <td><strong>ITEL Power Tank</strong></td>
+              <td><code>PV IN</code> (11–60V)</td>
+              <td>Black 2-pin factory plug (<code>+</code> is on Left, <code>-</code> is on Right)</td>
+            </tr>
+            <tr>
+              <td><strong>ITEL Power Tank</strong></td>
+              <td><code>COM</code> (USB Port)</td>
+              <td><strong style="color:var(--amber);">Leave empty!</strong> Firmware USB stick only—do NOT charge phones here</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- TAB 3: INTERACTIVE STEP-BY-STEP CHECKLIST & MANUAL REFERENCE       -->
+    <!-- ================================================================== -->
+    <section id="viewGuide" class="view-panel">
+
+      <div class="alert alert-danger">
+        <h3>⚠️ 5 Critical Safety Rules Before Touching Any Screwdriver</h3>
+        <ul>
+          <li><strong>Cover the Solar Panel Glass First:</strong> Your Canadian Cells 420W panel outputs ~<code>47.5V DC</code> immediately in daylight. Throw a thick blanket or cardboard over the front glass (or wire at dusk) before stripping wires.</li>
+          <li><strong>Keep CHNT Breaker OFF (Handle DOWN) Until the End:</strong> Wire everything dead first.</li>
+          <li><strong>Ignore the Small Brass 2-Screw Strip on the Side of the White Box:</strong> Do <strong>NOT</strong> put <code>DC+</code> and <code>DC-</code> on it—it is one solid piece of brass and will short-circuit the panel!</li>
+          <li><strong>Never Ground <code>PV+</code> or <code>PV-</code>:</strong> Only the Red Surge Protector's bottom <code>⏚</code> terminal (and optionally the Power Tank's M4 chassis <code>⏚</code> screw) goes to Earth.</li>
+          <li><strong>Do NOT Plug Phones into the <code>COM</code> USB Port:</strong> That port is strictly for factory firmware upgrades.</li>
+        </ul>
+      </div>
+
+      <div class="alert alert-warn">
+        <h3>💡 Why the CHNT Breaker Says <code>[-  +]</code> on Top and <code>[+  -]</code> on Bottom</h3>
+        <div>
+          A 2-pole breaker does <strong>not</strong> cross wires internally: <strong>Left Pole goes straight from Top-Left to Bottom-Left</strong>, and <strong>Right Pole goes straight from Top-Right to Bottom-Right</strong>. When your solar wires enter at the <strong>TOP</strong> (standard <em>Uplead</em> mode in CHINT's manual):
+          <ul>
+            <li><strong>Left Column = Negative (-)</strong> straight through (Solar <code>-</code> in Top-Left → <code>PV-</code> out Bottom-Left).</li>
+            <li><strong>Right Column = Positive (+)</strong> straight through (Solar <code>+</code> in Top-Right → <code>PV+</code> out Bottom-Right).</li>
+          </ul>
+          <em>(The reversed marks at the bottom only apply if someone fed the solar source into the bottom instead of the top.)</em>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <h2 class="section-title" style="margin-bottom:8px;">Interactive Installation Checklist</h2>
+        <button id="btnResetChecks" class="theme-btn">Reset Checklist</button>
+      </div>
+      <p style="color:var(--muted);font-size:12.5px;margin-top:0;">Tap each step as you finish—your progress is saved automatically on your phone (even offline).</p>
+
+      <div id="checklistContainer">
+        <label class="check-item" data-step-id="s1">
+          <input type="checkbox" />
+          <div>
+            <div class="check-title">1. Unclip the Short Red/Black Cable from the Back of Your Solar Panel</div>
+            <div class="check-desc">Pinch the two plastic locking tabs on the MC4 connectors (don't yank the wire) to release the short red/black adapter cable. That cable's 2-pin black plug belongs indoors at the Power Tank's <code>PV IN</code> port.</div>
+          </div>
+        </label>
+
+        <label class="check-item" data-step-id="s2">
+          <input type="checkbox" />
+          <div>
+            <div class="check-title">2. Prepare the Short Red/Black PV Cable &amp; Long Black Roof Cable</div>
+            <div class="check-desc">Cut the short Red/Black cable leaving ~50–60 cm attached to the black 2-pin <code>PV IN</code> plug, and strip <code>12 mm</code> of bare copper on its Red (<code>+</code>) and Black (<code>-</code>) ends. Check your long black cable coil: if it has 2 inner wires, assign one color strictly to <code>+</code> and one to <code>-</code>; if single-core, cut two equal runs and mark both ends of the <code>+</code> wire with red tape. (Recommended: crimp 1 extra pair of waterproof MC4 plugs onto the roof end of the long black cable.)</div>
+          </div>
+        </label>
+
+        <label class="check-item" data-step-id="s3">
+          <input type="checkbox" />
+          <div>
+            <div class="check-title">3. Place Power Tank &amp; Mount White 4-Way Box Indoors</div>
+            <div class="check-desc">Place the ITEL Power Tank indoors out of rain/sun with at least <strong>30 cm (1 ft)</strong> of open air on both sides for fan cooling. Mount the white <code>SOMelec</code> box on the wall, snap the <strong>CHNT Breaker</strong> on the left and <strong>Red Posmith SPD</strong> on the right of the DIN rail, and push the blue CHNT handle <strong>DOWN (OFF)</strong>.</div>
+          </div>
+        </label>
+
+        <label class="check-item" data-step-id="s4">
+          <input type="checkbox" />
+          <div>
+            <div class="check-title">4. Mount 420W Panel Outdoors (Covered!) &amp; Route Long Cable In</div>
+            <div class="check-desc">Mount the Canadian Cells 420W panel in unshaded sun (tilted ~10°–15° South). Keep a blanket/cardboard over the front glass while connecting the panel leads and routing the long cable into the top of your indoor white box.</div>
+          </div>
+        </label>
+
+        <label class="check-item" data-step-id="s5">
+          <input type="checkbox" />
+          <div>
+            <div class="check-title">5. Wire Solar (-) &amp; (+) into TOP of CHNT Breaker</div>
+            <div class="check-desc">Connect <strong>Solar Negative (-)</strong> into <strong>Top-Left <code>[-]</code></strong> and <strong>Solar Positive (+)</strong> into <strong>Top-Right <code>[+]</code></strong> of the CHNT breaker. Tighten firmly on bare copper (no insulation pinched under the clamp).</div>
+          </div>
+        </label>
+
+        <label class="check-item" data-step-id="s6">
+          <input type="checkbox" />
+          <div>
+            <div class="check-title">6. Wire BOTTOM of CHNT Breaker to Cut PV Cable + Red SPD Jumpers</div>
+            <div class="check-desc">Twist the bare <strong>Black (-)</strong> end of your cut PV cable together with a short <strong>Black jumper</strong>, clamp both into <strong>CHNT Bottom-Left</strong>, and land the jumper in <strong>SPD <code>DC-</code> (Top-Right)</strong>. Twist the bare <strong>Red (+)</strong> end of your cut PV cable together with a short <strong>Red jumper</strong>, clamp both into <strong>CHNT Bottom-Right</strong>, and land the jumper in <strong>SPD <code>DC+</code> (Top-Left)</strong>. Tug-test every single wire individually!</div>
+          </div>
+        </label>
+
+        <label class="check-item" data-step-id="s7">
+          <input type="checkbox" />
+          <div>
+            <div class="check-title">7. Connect Earth Wire to Red SPD Bottom (⏚) &amp; Verify Polarity</div>
+            <div class="check-desc">Run a green/yellow Earth wire from the bottom <code>⏚</code> screw of the Red SPD to your house Earth or outdoor copper ground rod. Uncover the solar panel and (if you have a multimeter) verify ~<code>40–48V DC</code> with correct polarity before closing the white box cover.</div>
+          </div>
+        </label>
+
+        <label class="check-item" data-step-id="s8">
+          <input type="checkbox" />
+          <div>
+            <div class="check-title">8. Follow Safe Startup Sequence (Manual Sec. 4.7)</div>
+            <div class="check-desc">1) With CHNT breaker still <strong>OFF</strong>, plug the 2-pin PV plug into <code>PV IN</code> (and optional 3-pin UK wall cord into <code>AC IN</code>).<br/>2) Press the front-right <strong>AC ON/OFF</strong> button on the Power Tank and <strong>wait 30 seconds</strong> for the battery <code>%</code> display.<br/>3) Flip the <strong>CHNT DC Breaker ON (handle UP)</strong> to start solar charging!<br/><em>(To shut down later: always flip the CHNT DC Breaker OFF first, then press Power Tank AC ON/OFF.)</em></div>
+          </div>
+        </label>
+      </div>
+
+      <h2 class="section-title">Safe 500W Load Guide &amp; Display Fault Codes</h2>
+      <div class="cards-4" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom:14px;">
+        <div class="card">
+          <div style="font-weight:700;color:var(--emerald);margin-bottom:6px;">✅ Safe Appliances (≤ 500W Combined Total)</div>
+          <div style="color:var(--muted);font-size:13px;">LED bulbs (5–15W), Wi-Fi router / Starlink Mini (10–40W), Laptops (45–90W), Standing or Ceiling Fan (45–75W), LED TV + Decoder (60–150W), POS &amp; phone chargers.</div>
+        </div>
+        <div class="card">
+          <div style="font-weight:700;color:var(--rose);margin-bottom:6px;">❌ Never Plug In (Triggers L3 Overload)</div>
+          <div style="color:var(--muted);font-size:13px;">Pressing irons, electric kettles/boilers, hotplates, microwaves, blenders, hairdryers, water pumps, air conditioners, or heavy compressors. <em>(Note: Both sockets share 500W total!)</em></div>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:24px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Screen Code (No <code>%</code>)</th>
+              <th>Meaning (Official Manual Sec. 5)</th>
+              <th>Action to Take</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>p8</code></td><td>PV Reverse Polarity Protection</td><td><strong>Flip CHNT breaker OFF immediately!</strong> Swap reversed <code>+</code>/<code>-</code> DC wires.</td></tr>
+            <tr><td><code>p0</code></td><td>PV Overvoltage (&gt; 60V DC)</td><td>Disconnect PV; only 1 solar panel (&lt; 60V Voc) is allowed.</td></tr>
+            <tr><td><code>L3</code></td><td>AC Load Overload (&gt; 500W)</td><td>Unplug heavy appliance from the 220V sockets and restart AC output.</td></tr>
+            <tr><td><code>L5</code></td><td>AC Load Short Circuit</td><td>Unplug faulty appliance/extension strip and inspect cord.</td></tr>
+            <tr><td><code>c4</code> / <code>n4</code> / <code>b4</code></td><td>Over-Temperature Protection</td><td>Ensure 30 cm clearance on both sides and clean the side dust filter mesh.</td></tr>
+            <tr><td><code>A0</code> / <code>A1</code></td><td>Grid AC Over/Under-Voltage</td><td>Grid voltage outside 90–280Vac; unit automatically protects itself on battery.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+(function() {
+  // Polyfill Canvas roundRect for older mobile WebViews / iOS Safari
+  if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+    CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+      const rad = Math.min(typeof r === 'number' ? r : 8, w / 2, h / 2);
+      this.beginPath();
+      this.moveTo(x + rad, y);
+      this.arcTo(x + w, y, x + w, y + h, rad);
+      this.arcTo(x + w, y + h, x, y + h, rad);
+      this.arcTo(x, y + h, x, y, rad);
+      this.arcTo(x, y, x + w, y, rad);
+      this.closePath();
+      return this;
+    };
+  }
+
+  // Register Offline Service Worker so mobile works even when router/laptop are unplugged!
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
+  }
+
+  // ============================================================================
+  // UI TABS, SUNLIGHT/DARK THEME & PERSISTENT CHECKLIST
+  // ============================================================================
+  let isLightTheme = false;
+  const btnTheme = document.getElementById('btnTheme');
+  btnTheme.addEventListener('click', () => {
+    isLightTheme = !isLightTheme;
+    document.documentElement.setAttribute('data-theme', isLightTheme ? 'light' : 'dark');
+    btnTheme.textContent = isLightTheme ? '🌙 Dark Mode' : '☀ Light Mode';
+  });
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-tab');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === target));
+    });
+  });
+
+  // Persistent Checklist via localStorage
+  const STORAGE_KEY = 'itel_install_checks_v1';
+  let savedChecks = {};
+  try { savedChecks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
+
+  function applyChecks() {
+    document.querySelectorAll('.check-item').forEach(item => {
+      const id = item.getAttribute('data-step-id');
+      const cb = item.querySelector('input[type="checkbox"]');
+      cb.checked = !!savedChecks[id];
+      item.classList.toggle('done', cb.checked);
+    });
+  }
+  document.querySelectorAll('.check-item').forEach(item => {
+    const id = item.getAttribute('data-step-id');
+    const cb = item.querySelector('input[type="checkbox"]');
+    cb.addEventListener('change', () => {
+      savedChecks[id] = cb.checked;
+      item.classList.toggle('done', cb.checked);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedChecks)); } catch (e) {}
+    });
+  });
+  document.getElementById('btnResetChecks').addEventListener('click', () => {
+    savedChecks = {};
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    applyChecks();
+  });
+  applyChecks();
+
+  // ============================================================================
+  // CIRCUIT SIMULATION STATE & 3D ENGINE
+  // ============================================================================
+  const state = {
+    sunOn: true,
+    breakerOn: false,
+    lidOpen: true,
+    gridOn: true,
+    acOutOn: true,
+    showPins: true,
+    soc: 64.0,
+    surgeTimer: 0,
+    breakerAngle: -28,
+    lidAngle: -102,
+    activePreset: 'overview'
+  };
+
+  function mat4Identity() { return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]); }
+  function mat4Multiply(a, b) {
+    const out = new Float32Array(16);
+    for (let c = 0; c < 4; c++) {
+      for (let r = 0; r < 4; r++) {
+        out[c*4 + r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
+      }
+    }
+    return out;
+  }
+  function mat4Translate(m, x, y, z) { const t = mat4Identity(); t[12]=x; t[13]=y; t[14]=z; return mat4Multiply(m, t); }
+  function mat4Scale(m, x, y, z) { const s = mat4Identity(); s[0]=x; s[5]=y; s[10]=z; return mat4Multiply(m, s); }
+  function mat4RotateX(m, rad) { const c=Math.cos(rad), s=Math.sin(rad), r=mat4Identity(); r[5]=c; r[6]=s; r[9]=-s; r[10]=c; return mat4Multiply(m, r); }
+  function mat4RotateY(m, rad) { const c=Math.cos(rad), s=Math.sin(rad), r=mat4Identity(); r[0]=c; r[2]=-s; r[8]=s; r[10]=c; return mat4Multiply(m, r); }
+  function mat4RotateZ(m, rad) { const c=Math.cos(rad), s=Math.sin(rad), r=mat4Identity(); r[0]=c; r[1]=s; r[4]=-s; r[5]=c; return mat4Multiply(m, r); }
+  function mat4Perspective(fovyRad, aspect, near, far) {
+    const f = 1.0 / Math.tan(fovyRad / 2), nf = 1 / (near - far), out = new Float32Array(16);
+    out[0] = f / aspect; out[5] = f; out[10] = (far + near) * nf; out[11] = -1; out[14] = (2 * far * near) * nf;
+    return out;
+  }
+  function vec3Sub(a, b) { return [a[0]-b[0], a[1]-b[1], a[2]-b[2]]; }
+  function vec3Scale(a, s) { return [a[0]*s, a[1]*s, a[2]*s]; }
+  function vec3Dot(a, b) { return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; }
+  function vec3Cross(a, b) { return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]; }
+  function vec3Norm(a) { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; }
+  function mat4LookAt(eye, center, up) {
+    const z = vec3Norm(vec3Sub(eye, center));
+    const x = vec3Norm(vec3Cross(up, z));
+    const y = vec3Cross(z, x);
+    const out = mat4Identity();
+    out[0]=x[0]; out[4]=x[1]; out[8]=x[2];  out[12]=-vec3Dot(x, eye);
+    out[1]=y[0]; out[5]=y[1]; out[9]=y[2];  out[13]=-vec3Dot(y, eye);
+    out[2]=z[0]; out[6]=z[1]; out[10]=z[2]; out[14]=-vec3Dot(z, eye);
+    return out;
+  }
+  function mat3NormalFromMat4(m) {
+    const a00=m[0], a01=m[1], a02=m[2], a10=m[4], a11=m[5], a12=m[6], a20=m[8], a21=m[9], a22=m[10];
+    const b01 = a22*a11 - a12*a21, b11 = -a22*a10 + a12*a20, b21 = a21*a10 - a11*a20;
+    let det = a00*b01 + a01*b11 + a02*b21;
+    det = det ? (1.0 / det) : 1.0;
+    return new Float32Array([
+      b01*det, (-a22*a01 + a02*a21)*det, (a12*a01 - a02*a11)*det,
+      b11*det, (a22*a00 - a02*a20)*det, (-a12*a00 + a02*a10)*det,
+      b21*det, (-a21*a00 + a01*a20)*det, (a11*a00 - a01*a10)*det
+    ]);
+  }
+  function transformPoint(m, p) {
+    return [
+      m[0]*p[0] + m[4]*p[1] + m[8]*p[2] + m[12],
+      m[1]*p[0] + m[5]*p[1] + m[9]*p[2] + m[13],
+      m[2]*p[0] + m[6]*p[1] + m[10]*p[2] + m[14]
+    ];
+  }
+
+  const canvas = document.getElementById('glCanvas');
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
+  if (!gl) {
+    document.getElementById('inspBody').textContent = 'WebGL is unavailable on this device—switch to the 2D Diagram tab above!';
+    return;
+  }
+
+  const vsSource = `
+    attribute vec3 aPos;
+    attribute vec3 aNorm;
+    attribute vec2 aUv;
+    uniform mat4 uProj;
+    uniform mat4 uView;
+    uniform mat4 uModel;
+    uniform mat3 uNormalMat;
+    varying vec3 vWorldPos;
+    varying vec3 vNorm;
+    varying vec2 vUv;
+    void main() {
+      vec4 wp = uModel * vec4(aPos, 1.0);
+      vWorldPos = wp.xyz;
+      vNorm = normalize(uNormalMat * aNorm);
+      vUv = aUv;
+      gl_Position = uProj * uView * wp;
+    }
+  `;
+  const fsSource = `
+    precision mediump float;
+    varying vec3 vWorldPos;
+    varying vec3 vNorm;
+    varying vec2 vUv;
+    uniform vec3 uCamPos;
+    uniform vec3 uSunDir;
+    uniform float uSunIntensity;
+    uniform vec4 uColor;
+    uniform float uSpec;
+    uniform float uShininess;
+    uniform float uEmissive;
+    uniform int uUseTex;
+    uniform sampler2D uTex;
+    void main() {
+      vec4 base = uColor;
+      if (uUseTex == 1) base = texture2D(uTex, vUv) * uColor;
+      vec3 N = normalize(vNorm);
+      vec3 V = normalize(uCamPos - vWorldPos);
+      vec3 L = normalize(uSunDir);
+      float hemi = 0.5 + 0.5 * N.y;
+      vec3 ambient = mix(vec3(0.24, 0.26, 0.30), vec3(0.56, 0.60, 0.68), hemi);
+      float diff = max(dot(N, L), 0.0) * uSunIntensity;
+      vec3 L2 = normalize(vec3(0.45, 0.35, 0.85));
+      float diff2 = max(dot(N, L2), 0.0) * 0.38;
+      vec3 H = normalize(L + V);
+      float spec = pow(max(dot(N, H), 0.0), uShininess) * uSpec * uSunIntensity;
+      vec3 H2 = normalize(L2 + V);
+      float spec2 = pow(max(dot(N, H2), 0.0), uShininess) * uSpec * 0.35;
+      vec3 lit = base.rgb * (ambient + vec3(1.0, 0.97, 0.90) * diff + vec3(0.85, 0.90, 1.0) * diff2)
+                 + vec3(1.0) * (spec + spec2) + base.rgb * uEmissive;
+      gl_FragColor = vec4(lit, base.a);
+    }
+  `;
+  function compileShader(type, src) {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, vsSource));
+  gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, fsSource));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+
+  const loc = {
+    aPos: gl.getAttribLocation(prog, 'aPos'),
+    aNorm: gl.getAttribLocation(prog, 'aNorm'),
+    aUv: gl.getAttribLocation(prog, 'aUv'),
+    uProj: gl.getUniformLocation(prog, 'uProj'),
+    uView: gl.getUniformLocation(prog, 'uView'),
+    uModel: gl.getUniformLocation(prog, 'uModel'),
+    uNormalMat: gl.getUniformLocation(prog, 'uNormalMat'),
+    uCamPos: gl.getUniformLocation(prog, 'uCamPos'),
+    uSunDir: gl.getUniformLocation(prog, 'uSunDir'),
+    uSunIntensity: gl.getUniformLocation(prog, 'uSunIntensity'),
+    uColor: gl.getUniformLocation(prog, 'uColor'),
+    uSpec: gl.getUniformLocation(prog, 'uSpec'),
+    uShininess: gl.getUniformLocation(prog, 'uShininess'),
+    uEmissive: gl.getUniformLocation(prog, 'uEmissive'),
+    uUseTex: gl.getUniformLocation(prog, 'uUseTex'),
+    uTex: gl.getUniformLocation(prog, 'uTex')
+  };
+
+  function uploadMesh(pos, norm, uv, idx) {
+    const bPos = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bPos); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pos), gl.STATIC_DRAW);
+    const bNorm = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bNorm); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(norm), gl.STATIC_DRAW);
+    const bUv = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bUv); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(uv), gl.STATIC_DRAW);
+    const bIdx = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bIdx); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+    return { bPos, bNorm, bUv, bIdx, count: idx.length };
+  }
+
+  function createBox() {
+    const p = [
+      -0.5,-0.5, 0.5, 0.5,-0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5,
+       0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5, 0.5,-0.5,  0.5, 0.5,-0.5,
+      -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5,-0.5, -0.5, 0.5,-0.5,
+      -0.5,-0.5,-0.5, 0.5,-0.5,-0.5, 0.5,-0.5, 0.5, -0.5,-0.5, 0.5,
+       0.5,-0.5, 0.5, 0.5,-0.5,-0.5, 0.5, 0.5,-0.5,  0.5, 0.5, 0.5,
+      -0.5,-0.5,-0.5,-0.5,-0.5, 0.5,-0.5, 0.5, 0.5, -0.5, 0.5,-0.5
+    ];
+    const n = [
+      0,0,1,0,0,1,0,0,1,0,0,1, 0,0,-1,0,0,-1,0,0,-1,0,0,-1,
+      0,1,0,0,1,0,0,1,0,0,1,0, 0,-1,0,0,-1,0,0,-1,0,0,-1,0,
+      1,0,0,1,0,0,1,0,0,1,0,0, -1,0,0,-1,0,0,-1,0,0,-1,0,0
+    ];
+    const uv = [], idx = [];
+    for (let f = 0; f < 6; f++) {
+      uv.push(0,1, 1,1, 1,0, 0,0);
+      const o = f*4; idx.push(o, o+1, o+2, o, o+2, o+3);
+    }
+    return uploadMesh(p, n, uv, idx);
+  }
+
+  function createQuad() {
+    return uploadMesh(
+      [-0.5,-0.5,0, 0.5,-0.5,0, 0.5,0.5,0, -0.5,0.5,0],
+      [0,0,1, 0,0,1, 0,0,1, 0,0,1],
+      [0,1, 1,1, 1,0, 0,0],
+      [0,1,2, 0,2,3]
+    );
+  }
+
+  function createCylinder(segs) {
+    segs = segs || 20;
+    const pos = [], norm = [], uv = [], idx = [];
+    for (let i = 0; i <= segs; i++) {
+      const a = (i / segs) * Math.PI * 2, x = Math.cos(a) * 0.5, z = Math.sin(a) * 0.5;
+      pos.push(x, -0.5, z, x, 0.5, z);
+      norm.push(Math.cos(a), 0, Math.sin(a), Math.cos(a), 0, Math.sin(a));
+      uv.push(i/segs, 1, i/segs, 0);
+    }
+    for (let i = 0; i < segs; i++) { const o = i * 2; idx.push(o, o+2, o+3, o, o+3, o+1); }
+    const tc = pos.length / 3; pos.push(0, 0.5, 0); norm.push(0, 1, 0); uv.push(0.5, 0.5);
+    for (let i = 0; i <= segs; i++) {
+      const a = (i / segs) * Math.PI * 2;
+      pos.push(Math.cos(a)*0.5, 0.5, Math.sin(a)*0.5); norm.push(0, 1, 0); uv.push(0.5, 0.5);
+    }
+    for (let i = 0; i < segs; i++) idx.push(tc, tc+2+i, tc+1+i);
+    const bc = pos.length / 3; pos.push(0, -0.5, 0); norm.push(0, -1, 0); uv.push(0.5, 0.5);
+    for (let i = 0; i <= segs; i++) {
+      const a = (i / segs) * Math.PI * 2;
+      pos.push(Math.cos(a)*0.5, -0.5, Math.sin(a)*0.5); norm.push(0, -1, 0); uv.push(0.5, 0.5);
+    }
+    for (let i = 0; i < segs; i++) idx.push(bc, bc+1+i, bc+2+i);
+    return uploadMesh(pos, norm, uv, idx);
+  }
+
+  function createSphere(latSegs, lonSegs) {
+    latSegs = latSegs || 12; lonSegs = lonSegs || 16;
+    const pos = [], norm = [], uv = [], idx = [];
+    for (let y = 0; y <= latSegs; y++) {
+      const v = y / latSegs, phi = v * Math.PI;
+      for (let x = 0; x <= lonSegs; x++) {
+        const u = x / lonSegs, theta = u * Math.PI * 2;
+        const nx = -Math.cos(theta)*Math.sin(phi), ny = Math.cos(phi), nz = Math.sin(theta)*Math.sin(phi);
+        pos.push(nx*0.5, ny*0.5, nz*0.5); norm.push(nx, ny, nz); uv.push(u, v);
+      }
+    }
+    for (let y = 0; y < latSegs; y++) {
+      for (let x = 0; x < lonSegs; x++) {
+        const a = y * (lonSegs + 1) + x, b = a + lonSegs + 1;
+        idx.push(a, b, a+1, b, b+1, a+1);
+      }
+    }
+    return uploadMesh(pos, norm, uv, idx);
+  }
+
+  function evalCatmullRom(pts, t) {
+    const n = pts.length - 1, scaled = Math.max(0, Math.min(n - 1e-6, t * n));
+    const i = Math.floor(scaled), f = scaled - i, f2 = f*f, f3 = f2*f;
+    const p0 = pts[Math.max(0, i-1)], p1 = pts[i], p2 = pts[Math.min(n, i+1)], p3 = pts[Math.min(n, i+2)];
+    return [0,1,2].map(k => 0.5 * ((2*p1[k]) + (-p0[k]+p2[k])*f + (2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*f2 + (-p0[k]+3*p1[k]-3*p2[k]+p3[k])*f3));
+  }
+
+  function createCableTube(controlPts, radius, steps, radialSegs) {
+    steps = steps || 44; radialSegs = radialSegs || 10;
+    const samples = [];
+    for (let i = 0; i <= steps; i++) samples.push(evalCatmullRom(controlPts, i / steps));
+    const pos = [], norm = [], uv = [], idx = [];
+    let prevN = [0, 1, 0];
+    const initT = vec3Norm(vec3Sub(samples[1], samples[0]));
+    if (Math.abs(vec3Dot(initT, prevN)) > 0.9) prevN = [1, 0, 0];
+    prevN = vec3Norm(vec3Cross(vec3Cross(initT, prevN), initT));
+
+    for (let i = 0; i <= steps; i++) {
+      const p = samples[i];
+      const T = vec3Norm(vec3Sub(samples[Math.min(steps, i+1)], samples[Math.max(0, i-1)]));
+      let N = vec3Sub(prevN, vec3Scale(T, vec3Dot(prevN, T)));
+      const nl = Math.hypot(N[0], N[1], N[2]);
+      N = nl > 1e-4 ? vec3Scale(N, 1/nl) : prevN;
+      const B = vec3Cross(T, N);
+      prevN = N;
+      for (let j = 0; j <= radialSegs; j++) {
+        const a = (j / radialSegs) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+        const rDir = [N[0]*ca + B[0]*sa, N[1]*ca + B[1]*sa, N[2]*ca + B[2]*sa];
+        pos.push(p[0]+rDir[0]*radius, p[1]+rDir[1]*radius, p[2]+rDir[2]*radius);
+        norm.push(rDir[0], rDir[1], rDir[2]);
+        uv.push(j/radialSegs, i/steps);
+      }
+    }
+    for (let i = 0; i < steps; i++) {
+      for (let j = 0; j < radialSegs; j++) {
+        const a = i * (radialSegs + 1) + j, b = a + radialSegs + 1;
+        idx.push(a, b, a+1, b, b+1, a+1);
+      }
+    }
+    const mesh = uploadMesh(pos, norm, uv, idx);
+    mesh.samples = samples;
+    return mesh;
+  }
+
+  const geoBox = createBox();
+  const geoQuad = createQuad();
+  const geoCyl = createCylinder(20);
+  const geoSphere = createSphere(12, 16);
+
+  // ============================================================================
+  // PROCEDURAL HIGH-RES HARDWARE TEXTURES
+  // ============================================================================
+  function makeGLTexture(drawFn, size) {
+    size = size || 512;
+    const c = document.createElement('canvas'); c.width = size; c.height = size;
+    const ctx = c.getContext('2d');
+    drawFn(ctx, size);
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    return { tex, canvas: c, ctx };
+  }
+
+  const texSolarFront = makeGLTexture((ctx, S) => {
+    ctx.fillStyle = '#0f2347'; ctx.fillRect(0, 0, S, S);
+    const cols = 6, rows = 24, pad = 14, cw = (S - pad*2)/cols, ch = (S - pad*2)/rows;
+    for (let r = 0; r < rows; r++) {
+      const midGap = (r >= 12) ? 5 : -2;
+      for (let c = 0; c < cols; c++) {
+        const x = pad + c*cw + 2, y = pad + r*ch + 1.5 + midGap*0.4;
+        const grad = ctx.createLinearGradient(x, y, x+cw, y+ch);
+        grad.addColorStop(0, '#132d63'); grad.addColorStop(0.5, '#1b3f87'); grad.addColorStop(1, '#102654');
+        ctx.fillStyle = grad; ctx.fillRect(x, y, cw - 4, ch - 3);
+        ctx.fillStyle = 'rgba(203, 213, 225, 0.45)';
+        for (let b = 1; b <= 5; b++) ctx.fillRect(x + (cw-4)*(b/6), y, 0.9, ch - 3);
+      }
+    }
+    ctx.fillStyle = '#cbd5e1'; ctx.fillRect(pad, S/2 - 2, S - pad*2, 4);
+  });
+
+  const texSolarBack = makeGLTexture((ctx, S) => {
+    ctx.fillStyle = '#1e355e'; ctx.fillRect(0, 0, S, S);
+    ctx.strokeStyle = 'rgba(226,232,240,0.28)'; ctx.lineWidth = 2;
+    for (let c = 1; c < 6; c++) { ctx.beginPath(); ctx.moveTo(c*S/6, 0); ctx.lineTo(c*S/6, S); ctx.stroke(); }
+    for (let r = 1; r < 12; r++) { ctx.beginPath(); ctx.moveTo(0, r*S/12); ctx.lineTo(S, r*S/12); ctx.stroke(); }
+    ctx.fillStyle = '#cbd5e1'; ctx.fillRect(20, S*0.47, S-40, 10);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(S*0.36, S*0.51, S*0.28, S*0.20);
+    ctx.strokeStyle = '#1d4ed8'; ctx.lineWidth = 4; ctx.strokeRect(S*0.37, S*0.52, S*0.26, S*0.18);
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 16px sans-serif'; ctx.fillText('Canadian Cells', S*0.39, S*0.56);
+    ctx.fillStyle = '#1e40af'; ctx.font = 'bold 14px sans-serif';
+    ctx.fillText('420W  Voc:47.5V', S*0.39, S*0.61); ctx.fillText('Vmp:41V Imp:10.2A', S*0.39, S*0.66);
+    ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 30px sans-serif'; ctx.fillText('(+)', S*0.22, S*0.44);
+    ctx.fillStyle = '#ffffff'; ctx.fillText('(-)', S*0.70, S*0.44);
+  });
+
+  const texChnt = makeGLTexture(() => {}, 512);
+  function updateChntTexture() {
+    const ctx = texChnt.ctx, S = 512;
+    ctx.fillStyle = '#f1f5f9'; ctx.fillRect(0, 0, S, S);
+    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(S/2, 0); ctx.lineTo(S/2, S); ctx.stroke();
+    [ [S*0.25, 52], [S*0.75, 52], [S*0.25, S-52], [S*0.75, S-52] ].forEach(([x, y]) => {
+      ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.arc(x, y, 32, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(x-12, y); ctx.lineTo(x+12, y); ctx.moveTo(x, y-12); ctx.lineTo(x, y+12); ctx.stroke();
+    });
+    ctx.fillStyle = '#0284c7'; ctx.fillRect(18, 102, S*0.44, 52); ctx.fillRect(S*0.53, 102, S*0.44, 24);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 36px sans-serif'; ctx.fillText('CHNT', 30, 141);
+    ctx.fillStyle = '#1e293b'; ctx.font = 'bold 26px sans-serif';
+    ctx.fillText('NB1-63DC', 24, 184); ctx.fillText('63A', 24, 214);
+    ctx.font = '18px sans-serif'; ctx.fillStyle = '#475569';
+    ctx.fillText('Ue: 500V DC', 24, 242); ctx.fillText('Icu=6kA', 24, 266);
+    const winColor = state.breakerOn ? '#dc2626' : '#15803d';
+    [S*0.36, S*0.76].forEach(wx => {
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(wx - 22, 204, 44, 26);
+      ctx.fillStyle = winColor; ctx.fillRect(wx - 18, 208, 36, 18);
+    });
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 30px sans-serif'; ctx.fillText('[-]', S*0.18, 100);
+    ctx.fillStyle = '#dc2626'; ctx.fillText('[+]', S*0.69, 100);
+    ctx.fillStyle = '#334155'; ctx.font = 'bold 20px sans-serif';
+    ctx.fillText('-      +', S*0.60, 268); ctx.fillText('+      -', S*0.60, 315);
+    gl.bindTexture(gl.TEXTURE_2D, texChnt.tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, texChnt.canvas);
+    gl.generateMipmap(gl.TEXTURE_2D);
+  }
+
+  const texSpd = makeGLTexture((ctx, S) => {
+    ctx.fillStyle = '#dc2626'; ctx.fillRect(0, 0, S, S);
+    ctx.strokeStyle = '#991b1b'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(S/2, 95); ctx.lineTo(S/2, S-95); ctx.stroke();
+    [ [S*0.25, 48], [S*0.75, 48], [S*0.72, S-48] ].forEach(([x, y]) => {
+      ctx.fillStyle = '#b91c1c'; ctx.beginPath(); ctx.arc(x, y, 30, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.arc(x, y, 20, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(x-11, y); ctx.lineTo(x+11, y); ctx.moveTo(x, y-11); ctx.lineTo(x, y+11); ctx.stroke();
+    });
+    ctx.fillStyle = '#290909'; ctx.font = 'bold 30px sans-serif';
+    ctx.fillText('DC+', S*0.14, 108); ctx.fillText('DC-', S*0.64, 108);
+    ctx.fillStyle = '#ef4444'; ctx.fillRect(18, 122, S-36, 285);
+    ctx.fillStyle = '#450a0a'; ctx.font = 'bold 28px sans-serif';
+    ctx.fillText('Posmith', 34, 160); ctx.fillText('Posmith', S/2 + 24, 160);
+    ctx.font = '18px sans-serif';
+    ctx.fillText('Surge Protective', 30, 188); ctx.fillText('Surge Protective', S/2 + 20, 188);
+    [S*0.25, S*0.75].forEach(wx => {
+      ctx.fillStyle = '#14532d'; ctx.fillRect(wx - 42, 215, 84, 38);
+      ctx.fillStyle = '#22c55e'; ctx.fillRect(wx - 36, 221, 72, 26);
+    });
+    ctx.fillStyle = '#450a0a'; ctx.font = 'bold 22px sans-serif';
+    ctx.fillText('PSM-1  1000VDC', 34, 295); ctx.fillText('In:20kA Imax:40kA', 34, 326);
+    ctx.fillText('CE', 85, 365); ctx.fillText('CE', S/2 + 85, 365);
+    ctx.fillStyle = '#bbf7d0'; ctx.font = 'bold 26px sans-serif'; ctx.fillText('EARTH (GND)', S*0.22, S-40);
+  });
+
+  const texTankFront = makeGLTexture(() => {}, 512);
+  function updateTankFrontTexture() {
+    const ctx = texTankFront.ctx, S = 512;
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, S, S);
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 10; ctx.strokeRect(5, 5, S-10, S-10);
+    const bx = S*0.27, by = S*0.24, bw = S*0.46, bh = S*0.32;
+    ctx.fillStyle = '#0ea5e9'; ctx.roundRect(bx-5, by-5, bw+10, bh+10, 56); ctx.fill();
+    ctx.fillStyle = '#090d16'; ctx.roundRect(bx, by, bw, bh, 52); ctx.fill();
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(S*0.34, S*0.29, S*0.32, S*0.13);
+    if (state.acOutOn || (state.sunOn && state.breakerOn) || state.gridOn) {
+      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 42px monospace';
+      ctx.fillText(Math.round(state.soc) + '%', S*0.39, S*0.38);
+      if (state.acOutOn) {
+        ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(S*0.63, S*0.32, 6, 0, Math.PI*2); ctx.fill();
+      }
+      if ((state.sunOn && state.breakerOn) || state.gridOn) {
+        ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 20px sans-serif'; ctx.fillText('⚡', S*0.35, S*0.33);
+      }
+    } else {
+      ctx.fillStyle = '#334155'; ctx.font = 'bold 22px monospace'; ctx.fillText('OFF', S*0.45, S*0.37);
+    }
+    [ [S*0.41, S*0.49, 'SOC', false], [S*0.59, S*0.49, 'AC', state.acOutOn] ].forEach(([cx, cy, lbl, lit]) => {
+      ctx.strokeStyle = lit ? '#22c55e' : '#475569'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cy, 20, 0, Math.PI*2); ctx.stroke();
+      ctx.fillStyle = lit ? '#4ade80' : '#94a3b8'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText(lbl, cx - 12, cy + 5);
+    });
+    ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.ellipse(S*0.5, S*0.76, 48, 24, 0, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.font = 'italic bold 30px sans-serif'; ctx.fillText('itel', S*0.44, S*0.78);
+    gl.bindTexture(gl.TEXTURE_2D, texTankFront.tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, texTankFront.canvas);
+    gl.generateMipmap(gl.TEXTURE_2D);
+  }
+
+  const texTankInput = makeGLTexture((ctx, S) => {
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 0, S, S);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(S*0.24, 58, 66, 26);
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3; ctx.strokeRect(S*0.24, 58, 66, 26);
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 18px sans-serif'; ctx.fillText('COM', S*0.26, 106);
+    ctx.fillStyle = '#090d16'; ctx.fillRect(S*0.23, 128, 82, 42);
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 3; ctx.strokeRect(S*0.23, 128, 82, 42);
+    ctx.fillStyle = '#f59e0b';
+    ctx.beginPath(); ctx.arc(S*0.28, 149, 8, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(S*0.35, 149, 8, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 22px sans-serif'; ctx.fillText('+', S*0.18, 156);
+    ctx.fillStyle = '#cbd5e1'; ctx.fillText('-', S*0.41, 156);
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 16px sans-serif'; ctx.fillText('PV IN', S*0.27, 190);
+    ctx.font = '13px sans-serif'; ctx.fillStyle = '#cbd5e1'; ctx.fillText('11~60V/13.5A', S*0.22, 207);
+    ctx.fillStyle = '#090d16'; ctx.roundRect(S*0.54, 72, 120, 112, 10); ctx.fill();
+    ctx.strokeStyle = '#475569'; ctx.lineWidth = 4;
+    ctx.strokeRect(S*0.56, 78, 100, 62); ctx.strokeRect(S*0.56, 144, 100, 32);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillRect(S*0.60, 98, 8, 20); ctx.fillRect(S*0.65, 88, 8, 20); ctx.fillRect(S*0.70, 98, 8, 20);
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 18px sans-serif'; ctx.fillText('AC IN', S*0.61, 205);
+    ctx.font = '13px sans-serif'; ctx.fillStyle = '#cbd5e1'; ctx.fillText('90Vac~280Vac', S*0.57, 222);
+    ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.arc(S*0.86, 165, 16, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#86efac'; ctx.font = 'bold 16px sans-serif'; ctx.fillText('GND', S*0.81, 202);
+    ctx.fillStyle = '#0f172a'; ctx.roundRect(S*0.22, 245, S*0.56, 235, 16); ctx.fill();
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 4; ctx.stroke();
+    ctx.fillStyle = '#334155';
+    for (let y = 262; y < 465; y += 12) {
+      for (let x = S*0.26; x < S*0.74; x += 12) { ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI*2); ctx.fill(); }
+    }
+  });
+
+  const texTankOutput = makeGLTexture((ctx, S) => {
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 0, S, S);
+    [S*0.14, S*0.54].forEach(sx => {
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(sx, 68, 165, 135);
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 4; ctx.strokeRect(sx, 68, 165, 135);
+      ctx.fillStyle = '#020617';
+      ctx.fillRect(sx + 74, 92, 16, 30); ctx.fillRect(sx + 42, 146, 24, 14); ctx.fillRect(sx + 98, 146, 24, 14);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('220V 50Hz 500W MAX', sx + 4, 224);
+    });
+    ctx.fillStyle = '#090d16'; ctx.fillRect(S*0.10, 260, 155, 210);
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2; ctx.strokeRect(S*0.10, 260, 155, 210);
+    ctx.fillStyle = '#dc2626'; ctx.fillRect(S*0.12, 375, 135, 18);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(S*0.14, 345, 120, 24);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText('IESS-05K10N', S*0.13, 282); ctx.fillText('LiFePO4 1004Wh', S*0.13, 302); ctx.fillText('Out: 500W Max', S*0.13, 322);
+    ctx.fillStyle = '#090d16';
+    for (let y = 258; y < 468; y += 13) {
+      for (let x = S*0.48; x < S*0.86; x += 13) { ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI*2); ctx.fill(); }
+    }
+    ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.arc(S*0.67, 312, 42, 0, Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(S*0.67, 412, 42, 0, Math.PI*2); ctx.stroke();
+  });
+
+  updateChntTexture();
+  updateTankFrontTexture();
+
+  // ============================================================================
+  // HARDWARE POSITIONS & CABLES
+  // ============================================================================
+  const panelCenter = [-3.15, 1.85, -0.15];
+  let mPanel = mat4Identity();
+  mPanel = mat4Translate(mPanel, panelCenter[0], panelCenter[1], panelCenter[2]);
+  mPanel = mat4RotateY(mPanel, 0.18);
+  mPanel = mat4RotateX(mPanel, -32 * Math.PI / 180);
+
+  const ptPanelNeg = transformPoint(mPanel, [-0.36, -0.05, -0.06]);
+  const ptPanelPos = transformPoint(mPanel, [ 0.36, -0.05, -0.06]);
+
+  const boxX = -0.55, boxY = 1.82, boxZ = -1.04;
+  const chntX = boxX - 0.25, spdX = boxX + 0.25;
+  const termTopY = boxY + 0.29, termBotY = boxY - 0.29, termZ = boxZ + 0.05;
+
+  const ptChntTopL = [chntX - 0.10, termTopY, termZ];
+  const ptChntTopR = [chntX + 0.10, termTopY, termZ];
+  const ptChntBotL = [chntX - 0.10, termBotY, termZ];
+  const ptChntBotR = [chntX + 0.10, termBotY, termZ];
+  const ptSpdTopL  = [spdX - 0.10, termTopY, termZ];
+  const ptSpdTopR  = [spdX + 0.10, termTopY, termZ];
+  const ptSpdEarth = [spdX + 0.09, termBotY, termZ];
+  const ptEarthRod = [spdX + 0.09, 0.42, -1.42];
+  const wallSock   = [0.68, 1.38, -1.12];
+
+  const tankPos = [1.65, 0.92, -0.18];
+  let mTank = mat4Identity();
+  mTank = mat4Translate(mTank, tankPos[0], tankPos[1], tankPos[2]);
+  mTank = mat4RotateY(mTank, -0.62);
+  const tankW = 0.50, tankH = 0.66, tankD = 0.36;
+
+  const ptTankPvPos = transformPoint(mTank, [ tankW/2 + 0.03, 0.13,  0.075]);
+  const ptTankPvNeg = transformPoint(mTank, [ tankW/2 + 0.03, 0.13,  0.035]);
+  const ptTankAcIn  = transformPoint(mTank, [ tankW/2 + 0.04, 0.15, -0.065]);
+  const ptTankAcOut = transformPoint(mTank, [-tankW/2 - 0.04, 0.16,  0.05]);
+
+  const deskPos = [3.02, 0.62, 0.22];
+  const ptLoadPlug = [2.72, 0.66, 0.18];
+
+  const cables = {
+    solNeg: createCableTube([ptPanelNeg, [-3.32,1.32,-0.55], [-2.55,1.25,-1.05], [-1.75,2.38,-1.12], [ptChntTopL[0],2.42,-1.04], ptChntTopL], 0.017, 48, 10),
+    solPos: createCableTube([ptPanelPos, [-2.75,1.30,-0.52], [-2.35,1.22,-1.00], [-1.62,2.46,-1.08], [ptChntTopR[0],2.48,-0.99], ptChntTopR], 0.017, 48, 10),
+    jmpPos: createCableTube([ptChntBotR, [ptChntBotR[0],boxY-0.43,termZ+0.03], [boxX,boxY-0.43,termZ+0.04], [boxX,boxY+0.43,termZ+0.04], [ptSpdTopL[0],boxY+0.43,termZ+0.02], ptSpdTopL], 0.013, 36, 8),
+    jmpNeg: createCableTube([ptChntBotL, [ptChntBotL[0],boxY-0.48,termZ+0.01], [boxX+0.05,boxY-0.48,termZ+0.01], [boxX+0.05,boxY+0.48,termZ+0.01], [ptSpdTopR[0],boxY+0.48,termZ+0.01], ptSpdTopR], 0.013, 36, 8),
+    pvOutPos: createCableTube([ptChntBotR, [ptChntBotR[0],1.12,-0.96], [0.45,0.88,-0.78], [1.45,0.85,-0.52], [2.12,0.98,-0.10], ptTankPvPos], 0.015, 48, 10),
+    pvOutNeg: createCableTube([ptChntBotL, [ptChntBotL[0],1.06,-0.99], [0.42,0.82,-0.82], [1.42,0.80,-0.56], [2.15,0.95,-0.15], ptTankPvNeg], 0.015, 48, 10),
+    earthWire: createCableTube([ptSpdEarth, [ptSpdEarth[0],1.15,-1.04], [ptSpdEarth[0],0.65,-1.18], [ptEarthRod[0],0.52,-1.38], ptEarthRod], 0.015, 32, 8),
+    acInCord: createCableTube([[wallSock[0],wallSock[1]-0.04,wallSock[2]+0.05], [0.82,0.95,-1.00], [1.55,0.86,-0.75], [2.15,1.02,-0.36], ptTankAcIn], 0.018, 40, 10),
+    acOutCord: createCableTube([ptTankAcOut, [1.22,0.98,0.05], [1.45,0.62,0.25], [2.25,0.56,0.28], ptLoadPlug], 0.016, 38, 10)
+  };
+
+  // ============================================================================
+  // CAMERA PRESETS + MULTI-TOUCH (1-Finger Orbit, 2-Finger Pinch & Pan!)
+  // ============================================================================
+  const isMobile = window.innerWidth < 680;
+  const cam = {
+    target: [0.0, 1.30, -0.42],
+    yaw: 0.10, pitch: 0.22, dist: isMobile ? 6.8 : 5.65,
+    goalTarget: [0.0, 1.30, -0.42],
+    goalYaw: 0.10, goalPitch: 0.22, goalDist: isMobile ? 6.8 : 5.65
+  };
+
+  const presets = {
+    overview: {
+      target: [0.0, 1.30, -0.42], yaw: 0.10, pitch: 0.22, dist: isMobile ? 6.8 : 5.65,
+      badge: 'Full System Overview', step: '1-Finger Orbit • 2-Finger Pinch',
+      body: 'Tap <strong>CHNT Breaker: OFF → ON</strong> to energize solar charging, or tap <strong>⚡ Test Surge</strong> to see the Red SPD divert lightning safely to the Copper Earth Rod!'
+    },
+    panel: {
+      target: [-3.05, 1.72, -0.22], yaw: 2.65, pitch: 0.14, dist: isMobile ? 2.55 : 2.15,
+      badge: '1. Solar Panel Back (MC4s)', step: '420W • Voc 47.51V',
+      body: 'Unclip the short red/black cable from the back of your <strong>Canadian Cells 420W</strong> panel and connect your <strong>long black cable</strong> here via waterproof MC4 plugs.'
+    },
+    breaker: {
+      target: [-0.55, 1.82, -1.00], yaw: 0.0, pitch: 0.04, dist: isMobile ? 1.95 : 1.58,
+      badge: '2. Inside SOMelec 4-Way Box', step: 'Strict DC Polarity',
+      body: '<strong>CHNT Breaker (Left):</strong> Solar (-) → Top-Left [-], Solar (+) → Top-Right [+]. Bottom outputs split to <strong>Red SPD (DC+ / DC-)</strong> and your cut <strong>Power Tank PV cable</strong>.'
+    },
+    inputs: {
+      target: [1.75, 0.96, -0.22], yaw: 1.02, pitch: 0.14, dist: isMobile ? 1.75 : 1.42,
+      badge: '3. Power Tank Input Side', step: 'PV IN & AC IN',
+      body: 'Plug the 2-pin connector of your cut adapter into <strong>PV IN</strong> (+ Left, - Right) and the 3-pin UK cord into <strong>AC IN</strong>. Leave <strong>COM</strong> USB empty!'
+    },
+    outputs: {
+      target: [1.72, 0.94, -0.05], yaw: -0.68, pitch: 0.15, dist: isMobile ? 2.0 : 1.65,
+      badge: '4. Screen & 220V AC Outputs', step: '500W Total Max',
+      body: 'Right front button = <strong>AC ON/OFF</strong>; Left button = <strong>Battery SOC %</strong>. Both 220V sockets share <strong>500W max combined</strong>.'
+    }
+  };
+
+  function selectPreset(key) {
+    const p = presets[key];
+    if (!p) return;
+    state.activePreset = key;
+    cam.goalTarget = p.target.slice();
+    cam.goalYaw = p.yaw; cam.goalPitch = p.pitch; cam.goalDist = p.dist;
+    if (key === 'breaker' && !state.lidOpen) { state.lidOpen = true; syncUIButtons(); }
+    document.getElementById('inspBadge').textContent = p.badge;
+    document.getElementById('inspStep').textContent = p.step;
+    document.getElementById('inspBody').innerHTML = p.body;
+    document.querySelectorAll('.cam-btn').forEach(b => b.classList.toggle('active-cam', b.getAttribute('data-cam') === key));
+  }
+
+  // Unified Multi-Pointer Touch (Pinch-Zoom + Two-Finger Pan) & Desktop Mouse Controls
+  const pointers = new Map();
+  let prevPinchDist = 0, prevMidX = 0, prevMidY = 0;
+
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+  canvas.addEventListener('pointerdown', e => {
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, button: e.button, shift: e.shiftKey });
+    if (pointers.size === 2) {
+      const pts = Array.from(pointers.values());
+      prevPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      prevMidX = (pts[0].x + pts[1].x) * 0.5;
+      prevMidY = (pts[0].y + pts[1].y) * 0.5;
+    }
+  });
+
+  canvas.addEventListener('pointermove', e => {
+    if (!pointers.has(e.pointerId)) return;
+    const prev = pointers.get(e.pointerId);
+    const cur = { x: e.clientX, y: e.clientY, button: prev.button, shift: e.shiftKey };
+    pointers.set(e.pointerId, cur);
+
+    if (pointers.size === 1) {
+      const dx = cur.x - prev.x, dy = cur.y - prev.y;
+      if (cur.button === 2 || cur.shift) {
+        const panSpeed = cam.goalDist * 0.0015;
+        const right = [Math.cos(cam.goalYaw), 0, -Math.sin(cam.goalYaw)];
+        cam.goalTarget[0] -= right[0] * dx * panSpeed;
+        cam.goalTarget[2] -= right[2] * dx * panSpeed;
+        cam.goalTarget[1] += dy * panSpeed;
+      } else {
+        cam.goalYaw -= dx * 0.0075;
+        cam.goalPitch = Math.max(-0.25, Math.min(1.35, cam.goalPitch + dy * 0.0065));
+      }
+    } else if (pointers.size >= 2) {
+      const pts = Array.from(pointers.values());
+      const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      const midX = (pts[0].x + pts[1].x) * 0.5;
+      const midY = (pts[0].y + pts[1].y) * 0.5;
+      if (prevPinchDist > 10 && dist > 10) {
+        const ratio = prevPinchDist / dist;
+        cam.goalDist = Math.max(0.75, Math.min(9.5, cam.goalDist * ratio));
+      }
+      const dx = midX - prevMidX, dy = midY - prevMidY;
+      const panSpeed = cam.goalDist * 0.0016;
+      const right = [Math.cos(cam.goalYaw), 0, -Math.sin(cam.goalYaw)];
+      cam.goalTarget[0] -= right[0] * dx * panSpeed;
+      cam.goalTarget[2] -= right[2] * dx * panSpeed;
+      cam.goalTarget[1] += dy * panSpeed;
+      prevPinchDist = dist; prevMidX = midX; prevMidY = midY;
+    }
+  });
+
+  function removePointer(e) {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) prevPinchDist = 0;
+  }
+  canvas.addEventListener('pointerup', removePointer);
+  canvas.addEventListener('pointercancel', removePointer);
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    cam.goalDist = Math.max(0.75, Math.min(9.5, cam.goalDist * (1 + e.deltaY * 0.001)));
+  }, { passive: false });
+
+  // On-Screen One-Handed Zoom & Fullscreen Buttons
+  document.getElementById('btnZoomIn').addEventListener('click', () => { cam.goalDist = Math.max(0.75, cam.goalDist * 0.78); });
+  document.getElementById('btnZoomOut').addEventListener('click', () => { cam.goalDist = Math.min(9.5, cam.goalDist * 1.28); });
+  document.getElementById('btnResetCam').addEventListener('click', () => selectPreset('overview'));
+  document.getElementById('btnFs').addEventListener('click', () => {
+    document.getElementById('viewportWrap').classList.toggle('fullscreen-3d');
+  });
+
+  // ============================================================================
+  // PROJECTED 3D CALLOUT PINS
+  // ============================================================================
+  const pinDefs = [
+    { pos: ptPanelPos, label: 'Panel (+)', bg: '#dc2626', group: 'all' },
+    { pos: ptPanelNeg, label: 'Panel (-)', bg: '#1e293b', group: 'all' },
+    { pos: [chntX, boxY + 0.44, termZ], label: 'CHNT: [-] Left, [+] Right', bg: '#0284c7', group: 'all' },
+    { pos: [spdX, boxY + 0.44, termZ], label: 'SPD: DC+ / DC-', bg: '#dc2626', group: 'breaker' },
+    { pos: [boxX + 0.56, boxY, boxZ + 0.02], label: 'Brass Bar: NO DC+/DC-!', bg: '#d97706', group: 'breaker' },
+    { pos: ptEarthRod, label: 'Earth Rod (⏚)', bg: '#059669', group: 'all' },
+    { pos: [ptTankPvPos[0], ptTankPvPos[1] + 0.16, ptTankPvPos[2]], label: 'PV IN (+L / -R)', bg: '#0284c7', group: 'all' },
+    { pos: [deskPos[0], deskPos[1] + 0.45, deskPos[2]], label: '220V Loads (≤500W)', bg: '#047857', group: 'all' }
+  ];
+  const pinsLayer = document.getElementById('pinsLayer');
+  const pinEls = pinDefs.map(def => {
+    const el = document.createElement('div');
+    el.className = 'pin-badge';
+    el.style.background = def.bg;
+    el.style.color = '#ffffff';
+    el.style.setProperty('--pin-bg', def.bg);
+    el.textContent = def.label;
+    pinsLayer.appendChild(el);
+    return { def, el };
+  });
+
+  function updatePinPositions(vpMat, width, height) {
+    pinEls.forEach(({ def, el }) => {
+      if (!state.showPins) { el.style.opacity = '0'; return; }
+      if (def.group === 'breaker' && cam.dist > 2.8 && state.activePreset !== 'breaker') { el.style.opacity = '0'; return; }
+      const p = def.pos;
+      const cx = vpMat[0]*p[0] + vpMat[4]*p[1] + vpMat[8]*p[2] + vpMat[12];
+      const cy = vpMat[1]*p[0] + vpMat[5]*p[1] + vpMat[9]*p[2] + vpMat[13];
+      const cw = vpMat[3]*p[0] + vpMat[7]*p[1] + vpMat[11]*p[2] + vpMat[15];
+      if (cw <= 0.1) { el.style.opacity = '0'; return; }
+      const sx = (cx / cw * 0.5 + 0.5) * width;
+      const sy = (-cy / cw * 0.5 + 0.5) * height - 10;
+      if (sx < 16 || sx > width - 16 || sy < 16 || sy > height - 16) { el.style.opacity = '0'; return; }
+      el.style.opacity = '1';
+      el.style.left = sx + 'px';
+      el.style.top = sy + 'px';
+    });
+  }
+
+  // ============================================================================
+  // CONTROLS SYNC & RENDER LOOP
+  // ============================================================================
+  function syncUIButtons() {
+    const bSun = document.getElementById('btnSun');
+    bSun.textContent = state.sunOn ? '☀ Sun: ON' : '🌙 Sun: Covered';
+    bSun.className = state.sunOn ? 'pill-btn pill-amber' : 'pill-btn';
+
+    const bBrk = document.getElementById('btnBreaker');
+    bBrk.textContent = state.breakerOn ? 'CHNT Breaker: ON (UP)' : 'CHNT Breaker: OFF (DOWN)';
+    bBrk.className = state.breakerOn ? 'pill-btn pill-emerald' : 'pill-btn pill-rose';
+
+    const bLid = document.getElementById('btnLid');
+    bLid.textContent = state.lidOpen ? 'Box Lid: OPEN' : 'Box Lid: CLOSED';
+    bLid.className = state.lidOpen ? 'pill-btn pill-sky' : 'pill-btn';
+
+    const bGrid = document.getElementById('btnGrid');
+    bGrid.textContent = state.gridOn ? 'Grid AC: ON' : 'Grid AC: Blackout';
+    bGrid.className = state.gridOn ? 'pill-btn pill-sky' : 'pill-btn';
+
+    const bOut = document.getElementById('btnAcOut');
+    bOut.textContent = state.acOutOn ? 'Tank AC: ON' : 'Tank AC: OFF';
+    bOut.className = state.acOutOn ? 'pill-btn pill-emerald' : 'pill-btn';
+
+    document.getElementById('btnPins').textContent = state.showPins ? 'Pins: ON' : 'Pins: OFF';
+    document.getElementById('statPv').textContent = state.sunOn
+      ? (state.breakerOn ? '385W (41V)' : '0W (Brk OFF)')
+      : '0W (0V)';
+    document.getElementById('statGrid').textContent = state.gridOn ? '230V ON' : 'UPS Mode';
+    document.getElementById('statLoad').textContent = state.acOutOn ? '145W / 500W' : '0W (OFF)';
+
+    updateChntTexture();
+    updateTankFrontTexture();
+  }
+
+  document.getElementById('btnSun').addEventListener('click', () => { state.sunOn = !state.sunOn; syncUIButtons(); });
+  document.getElementById('btnBreaker').addEventListener('click', () => { state.breakerOn = !state.breakerOn; syncUIButtons(); });
+  document.getElementById('btnLid').addEventListener('click', () => { state.lidOpen = !state.lidOpen; syncUIButtons(); });
+  document.getElementById('btnGrid').addEventListener('click', () => { state.gridOn = !state.gridOn; syncUIButtons(); });
+  document.getElementById('btnAcOut').addEventListener('click', () => { state.acOutOn = !state.acOutOn; syncUIButtons(); });
+  document.getElementById('btnPins').addEventListener('click', () => { state.showPins = !state.showPins; syncUIButtons(); });
+  document.getElementById('btnSurge').addEventListener('click', () => {
+    state.surgeTimer = 2.5;
+    selectPreset('breaker');
+    document.getElementById('inspBadge').textContent = '⚡ Lightning Surge Diverted!';
+    document.getElementById('inspStep').textContent = 'SPD → Earth Rod';
+    document.getElementById('inspBody').innerHTML =
+      'High-voltage surge enters from the roof cable → clamped by the <strong>Red Posmith SPD</strong> → safely dumped down the <strong>Green Earth Wire (⏚)</strong> to the Copper Ground Rod!';
+  });
+
+  document.querySelectorAll('.cam-btn').forEach(btn => btn.addEventListener('click', () => selectPreset(btn.getAttribute('data-cam'))));
+  document.querySelectorAll('[data-cam-card]').forEach(card => card.addEventListener('click', () => {
+    selectPreset(card.getAttribute('data-cam-card'));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+
+  function drawMesh(mesh, modelMat, color, opts) {
+    opts = opts || {};
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.bPos); gl.enableVertexAttribArray(loc.aPos); gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.bNorm); gl.enableVertexAttribArray(loc.aNorm); gl.vertexAttribPointer(loc.aNorm, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.bUv); gl.enableVertexAttribArray(loc.aUv); gl.vertexAttribPointer(loc.aUv, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.bIdx);
+    gl.uniformMatrix4fv(loc.uModel, false, modelMat);
+    gl.uniformMatrix3fv(loc.uNormalMat, false, mat3NormalFromMat4(modelMat));
+    gl.uniform4fv(loc.uColor, color);
+    gl.uniform1f(loc.uSpec, opts.spec !== undefined ? opts.spec : 0.25);
+    gl.uniform1f(loc.uShininess, opts.shininess !== undefined ? opts.shininess : 32.0);
+    gl.uniform1f(loc.uEmissive, opts.emissive !== undefined ? opts.emissive : 0.0);
+    if (opts.tex) {
+      gl.uniform1i(loc.uUseTex, 1); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, opts.tex); gl.uniform1i(loc.uTex, 0);
+    } else {
+      gl.uniform1i(loc.uUseTex, 0);
+    }
+    gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
+  }
+
+  function drawFlowPulses(cable, count, speed, time, color, scale) {
+    const pts = cable.samples, n = pts.length - 1;
+    for (let i = 0; i < count; i++) {
+      const u = ((time * speed) + i / count) % 1.0, idxF = u * n, i0 = Math.floor(idxF), i1 = Math.min(n, i0 + 1), f = idxF - i0;
+      const px = pts[i0][0]*(1-f) + pts[i1][0]*f, py = pts[i0][1]*(1-f) + pts[i1][1]*f, pz = pts[i0][2]*(1-f) + pts[i1][2]*f;
+      drawMesh(geoSphere, mat4Scale(mat4Translate(mat4Identity(), px, py, pz), scale, scale, scale), color, { emissive: 1.35, spec: 0.0 });
+    }
+  }
+
+  let lastTime = performance.now(), lastSocInt = 64;
+
+  function render(now) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+    const tSec = now * 0.001;
+
+    const wrap = document.getElementById('viewportWrap');
+    const w = wrap.clientWidth, h = wrap.clientHeight;
+    if (w > 10 && h > 10) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
+      }
+      gl.viewport(0, 0, canvas.width, canvas.height);
+
+      const lerp = 1 - Math.exp(-7.5 * dt);
+      for (let k = 0; k < 3; k++) cam.target[k] += (cam.goalTarget[k] - cam.target[k]) * lerp;
+      cam.yaw += (cam.goalYaw - cam.yaw) * lerp;
+      cam.pitch += (cam.goalPitch - cam.pitch) * lerp;
+      cam.dist += (cam.goalDist - cam.dist) * lerp;
+
+      state.breakerAngle += ((state.breakerOn ? 26 : -26) - state.breakerAngle) * (1 - Math.exp(-12 * dt));
+      state.lidAngle += ((state.lidOpen ? -104 : 0) - state.lidAngle) * (1 - Math.exp(-9 * dt));
+      if (state.surgeTimer > 0) state.surgeTimer = Math.max(0, state.surgeTimer - dt);
+
+      const netCharge = ((state.sunOn && state.breakerOn) ? 0.55 : 0) + (state.gridOn ? 0.35 : 0) - (state.acOutOn ? 0.25 : 0);
+      state.soc = Math.max(10, Math.min(100, state.soc + netCharge * dt));
+      if (Math.round(state.soc) !== lastSocInt) {
+        lastSocInt = Math.round(state.soc);
+        document.getElementById('statSoc').textContent = lastSocInt + '%';
+        updateTankFrontTexture();
+      }
+
+      if (state.sunOn) {
+        if (isLightTheme) gl.clearColor(0.87, 0.91, 0.96, 1.0);
+        else gl.clearColor(0.07, 0.11, 0.18, 1.0);
+      } else {
+        gl.clearColor(0.04, 0.06, 0.10, 1.0);
+      }
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.disable(gl.BLEND);
+
+      const eye = [
+        cam.target[0] + Math.sin(cam.yaw) * Math.cos(cam.pitch) * cam.dist,
+        cam.target[1] + Math.sin(cam.pitch) * cam.dist,
+        cam.target[2] + Math.cos(cam.yaw) * Math.cos(cam.pitch) * cam.dist
+      ];
+      const projMat = mat4Perspective(42 * Math.PI / 180, w / h, 0.1, 45.0);
+      const viewMat = mat4LookAt(eye, cam.target, [0, 1, 0]);
+      const vpMat = mat4Multiply(projMat, viewMat);
+
+      gl.uniformMatrix4fv(loc.uProj, false, projMat);
+      gl.uniformMatrix4fv(loc.uView, false, viewMat);
+      gl.uniform3fv(loc.uCamPos, eye);
+      gl.uniform3fv(loc.uSunDir, [-0.55, 0.85, 0.48]);
+      gl.uniform1f(loc.uSunIntensity, state.sunOn ? 0.92 : 0.22);
+
+      // Stage
+      drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), -3.05, -0.05, -0.2), 3.3, 0.10, 4.2), [0.22, 0.28, 0.22, 1], { spec: 0.05 });
+      drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), 1.25, -0.05, -0.2), 5.3, 0.10, 4.2), [0.27, 0.30, 0.35, 1], { spec: 0.20, shininess: 24 });
+      drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), 1.15, 1.55, -1.24), 5.4, 3.10, 0.16), [0.80, 0.83, 0.88, 1], { spec: 0.08 });
+
+      [ [-3.75, -0.45], [-2.55, -0.45], [-3.65, 0.22], [-2.45, 0.22] ].forEach(([lx, lz], idx) => {
+        const lh = idx < 2 ? 2.15 : 1.35;
+        drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), lx, lh/2, lz), 0.06, lh, 0.06), [0.38, 0.42, 0.48, 1], { spec: 0.5, shininess: 48 });
+      });
+      if (state.sunOn) drawMesh(geoSphere, mat4Scale(mat4Translate(mat4Identity(), -4.1, 3.35, -1.2), 0.38, 0.38, 0.38), [1.0, 0.86, 0.32, 1], { emissive: 1.2, spec: 0 });
+
+      // Solar Panel
+      const pw = 1.22, ph = 2.10, pd = 0.05;
+      drawMesh(geoBox, mat4Scale(mPanel, pw, ph, pd), [0.16, 0.19, 0.24, 1], { spec: 0.65, shininess: 64 });
+      drawMesh(geoQuad, mat4Scale(mat4Translate(mPanel, 0, 0, pd/2 + 0.002), pw - 0.05, ph - 0.05, 1), [1,1,1,1], { tex: texSolarFront.tex, spec: 0.85, shininess: 96 });
+      if (!state.sunOn) drawMesh(geoBox, mat4Scale(mat4Translate(mPanel, 0, 0, pd/2 + 0.012), pw - 0.08, ph * 0.75, 0.015), [0.35, 0.28, 0.22, 1], { spec: 0.05 });
+      drawMesh(geoQuad, mat4Scale(mat4RotateY(mat4Translate(mPanel, 0, 0, -pd/2 - 0.002), Math.PI), pw - 0.05, ph - 0.05, 1), [1,1,1,1], { tex: texSolarBack.tex, spec: 0.35, shininess: 40 });
+      [-0.36, 0.36].forEach((jx, idx) => {
+        drawMesh(geoBox, mat4Scale(mat4Translate(mPanel, jx, 0.04, -pd/2 - 0.025), 0.14, 0.09, 0.04), [0.08, 0.09, 0.11, 1], { spec: 0.3 });
+        drawMesh(geoCyl, mat4Scale(mat4Translate(mPanel, jx, -0.05, -pd/2 - 0.035), 0.045, 0.10, 0.045), idx === 1 ? [0.85, 0.15, 0.15, 1] : [0.12, 0.14, 0.18, 1], { spec: 0.4 });
+      });
+
+      // SOMelec Box + CHNT + SPD
+      const bwW = 1.32, bwH = 1.08;
+      drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), boxX, boxY, boxZ - 0.09), bwW, bwH, 0.03), [0.95, 0.96, 0.98, 1], { spec: 0.3 });
+      drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), boxX, boxY + bwH/2, boxZ), bwW, 0.04, 0.20), [0.93, 0.95, 0.97, 1], { spec: 0.3 });
+      drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), boxX, boxY - bwH/2, boxZ), bwW, 0.04, 0.20), [0.93, 0.95, 0.97, 1], { spec: 0.3 });
+      drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), boxX - bwW/2, boxY, boxZ), 0.04, bwH, 0.20), [0.93, 0.95, 0.97, 1], { spec: 0.3 });
+      drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), boxX + bwW/2, boxY, boxZ), 0.04, bwH, 0.20), [0.93, 0.95, 0.97, 1], { spec: 0.3 });
+      drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), boxX, boxY, boxZ - 0.06), 1.08, 0.12, 0.02), [0.68, 0.73, 0.78, 1], { spec: 0.75, shininess: 64 });
+      drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), boxX + 0.56, boxY, boxZ - 0.02), 0.05, 0.22, 0.05), [0.82, 0.62, 0.22, 1], { spec: 0.8, shininess: 64 });
+
+      drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), chntX, boxY, boxZ + 0.02), 0.42, 0.66, 0.16), [0.92, 0.94, 0.96, 1], { spec: 0.25 });
+      drawMesh(geoQuad, mat4Scale(mat4Translate(mat4Identity(), chntX, boxY, boxZ + 0.102), 0.42, 0.66, 1), [1,1,1,1], { tex: texChnt.tex, spec: 0.25 });
+      let mLev = mat4Translate(mat4RotateX(mat4Translate(mat4Identity(), chntX, boxY - 0.06, boxZ + 0.11), -state.breakerAngle * Math.PI / 180), 0, 0, 0.045);
+      drawMesh(geoBox, mat4Scale(mLev, 0.34, 0.065, 0.09), [0.12, 0.44, 0.92, 1], { spec: 0.45, shininess: 48 });
+
+      const spdGlow = state.surgeTimer > 0 ? 0.55 : 0.0;
+      drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), spdX, boxY, boxZ + 0.02), 0.42, 0.66, 0.16), [0.85, 0.15, 0.15, 1], { spec: 0.3, emissive: spdGlow });
+      drawMesh(geoQuad, mat4Scale(mat4Translate(mat4Identity(), spdX, boxY, boxZ + 0.102), 0.42, 0.66, 1), [1,1,1,1], { tex: texSpd.tex, spec: 0.3, emissive: spdGlow });
+
+      // Earth Rod & Wall Socket
+      drawMesh(geoCyl, mat4Scale(mat4Translate(mat4Identity(), ptEarthRod[0], 0.22, ptEarthRod[2]), 0.045, 0.48, 0.045), [0.82, 0.46, 0.22, 1], { spec: 0.85, shininess: 72 });
+      drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), ptEarthRod[0], 0.42, ptEarthRod[2]), 0.08, 0.06, 0.08), [0.85, 0.72, 0.25, 1], { spec: 0.8 });
+      drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), wallSock[0], wallSock[1], wallSock[2] - 0.02), 0.26, 0.26, 0.04), [0.96, 0.97, 0.98, 1], { spec: 0.35 });
+      drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), wallSock[0] - 0.07, wallSock[1] + 0.05, wallSock[2] + 0.005), 0.04, 0.06, 0.02), state.gridOn ? [0.90, 0.18, 0.18, 1] : [0.45, 0.48, 0.52, 1], { emissive: state.gridOn ? 0.3 : 0 });
+      drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), wallSock[0] + 0.02, wallSock[1] - 0.02, wallSock[2] + 0.025), 0.11, 0.11, 0.06), [0.10, 0.12, 0.15, 1], { spec: 0.3 });
+
+      // ITEL Power Tank + Stand + Desk
+      drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), tankPos[0], 0.54, tankPos[2]), 0.92, 0.05, 0.78), [0.58, 0.40, 0.24, 1], { spec: 0.25 });
+      [ [-0.38,-0.32], [0.38,-0.32], [-0.38,0.32], [0.38,0.32] ].forEach(([lx, lz]) => {
+        drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), tankPos[0]+lx, 0.26, tankPos[2]+lz), 0.05, 0.52, 0.05), [0.15, 0.18, 0.22, 1], { spec: 0.4 });
+      });
+      drawMesh(geoBox, mat4Scale(mTank, tankW, tankH, tankD), [0.12, 0.15, 0.19, 1], { spec: 0.35, shininess: 36 });
+      drawMesh(geoBox, mat4Scale(mat4Translate(mTank, 0, 0, tankD/2 + 0.012), tankW + 0.01, tankH + 0.01, 0.025), [0.96, 0.97, 0.99, 1], { spec: 0.5, shininess: 56 });
+      drawMesh(geoQuad, mat4Scale(mat4Translate(mTank, 0, 0, tankD/2 + 0.026), tankW, tankH, 1), [1,1,1,1], { tex: texTankFront.tex, spec: 0.55, shininess: 64 });
+      drawMesh(geoQuad, mat4Scale(mat4RotateY(mat4Translate(mTank, tankW/2 + 0.002, 0, 0), Math.PI/2), tankD, tankH, 1), [1,1,1,1], { tex: texTankInput.tex, spec: 0.3 });
+      drawMesh(geoBox, mat4Scale(mat4Translate(mTank, tankW/2 + 0.03, 0.13, 0.055), 0.06, 0.045, 0.065), [0.08, 0.10, 0.13, 1], { spec: 0.4 });
+      drawMesh(geoBox, mat4Scale(mat4Translate(mTank, tankW/2 + 0.035, 0.15, -0.065), 0.07, 0.065, 0.075), [0.08, 0.10, 0.13, 1], { spec: 0.4 });
+      drawMesh(geoQuad, mat4Scale(mat4RotateY(mat4Translate(mTank, -tankW/2 - 0.002, 0, 0), -Math.PI/2), tankD, tankH, 1), [1,1,1,1], { tex: texTankOutput.tex, spec: 0.3 });
+      drawMesh(geoBox, mat4Scale(mat4Translate(mTank, -tankW/2 - 0.03, 0.16, 0.05), 0.06, 0.07, 0.07), [0.10, 0.12, 0.15, 1], { spec: 0.4 });
+      [-0.13, 0.13].forEach(hx => drawMesh(geoCyl, mat4Scale(mat4Translate(mTank, hx, tankH/2 + 0.045, 0), 0.032, 0.09, 0.032), [0.85, 0.88, 0.92, 1], { spec: 0.95, shininess: 96 }));
+      drawMesh(geoCyl, mat4Scale(mat4RotateZ(mat4Translate(mTank, 0, tankH/2 + 0.09, 0), Math.PI/2), 0.028, 0.29, 0.028), [0.88, 0.91, 0.95, 1], { spec: 0.95, shininess: 96 });
+      [ [-0.19,-0.12], [0.19,-0.12], [-0.19,0.12], [0.19,0.12] ].forEach(([fx, fz]) => drawMesh(geoCyl, mat4Scale(mat4Translate(mTank, fx, -tankH/2 - 0.015, fz), 0.05, 0.03, 0.05), [0.06, 0.07, 0.09, 1], { spec: 0.1 }));
+
+      drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), deskPos[0], 0.60, deskPos[2]), 1.05, 0.04, 0.72), [0.55, 0.38, 0.22, 1], { spec: 0.25 });
+      [ [-0.46,-0.30], [0.46,-0.30], [-0.46,0.30], [0.46,0.30] ].forEach(([lx, lz]) => drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), deskPos[0]+lx, 0.30, deskPos[2]+lz), 0.045, 0.60, 0.045), [0.15, 0.18, 0.22, 1], { spec: 0.4 }));
+      drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), ptLoadPlug[0], 0.64, ptLoadPlug[2]), 0.18, 0.035, 0.08), [0.94, 0.95, 0.97, 1], { spec: 0.3 });
+      drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), deskPos[0]+0.02, 0.635, deskPos[2]+0.05), 0.34, 0.02, 0.24), [0.72, 0.76, 0.82, 1], { spec: 0.7 });
+      let mLapScr = mat4RotateX(mat4Translate(mat4Identity(), deskPos[0]+0.02, 0.75, deskPos[2]-0.07), -0.22);
+      drawMesh(geoBox, mat4Scale(mLapScr, 0.34, 0.22, 0.015), [0.15, 0.18, 0.22, 1], { spec: 0.5 });
+      drawMesh(geoQuad, mat4Scale(mat4Translate(mLapScr, 0, 0, 0.01), 0.31, 0.19, 1), state.acOutOn ? [0.18, 0.62, 0.95, 1] : [0.06, 0.08, 0.11, 1], { emissive: state.acOutOn ? 0.65 : 0.0, spec: 0.6 });
+      drawMesh(geoBox, mat4Scale(mat4Translate(mat4Identity(), deskPos[0]+0.34, 0.645, deskPos[2]-0.05), 0.16, 0.04, 0.12), [0.10, 0.12, 0.16, 1], { spec: 0.4 });
+      drawMesh(geoCyl, mat4Scale(mat4Translate(mat4Identity(), deskPos[0]+0.29, 0.73, deskPos[2]-0.10), 0.012, 0.16, 0.012), [0.12, 0.14, 0.18, 1], { spec: 0.3 });
+      drawMesh(geoCyl, mat4Scale(mat4Translate(mat4Identity(), deskPos[0]+0.39, 0.73, deskPos[2]-0.10), 0.012, 0.16, 0.012), [0.12, 0.14, 0.18, 1], { spec: 0.3 });
+      if (state.acOutOn) drawMesh(geoSphere, mat4Scale(mat4Translate(mat4Identity(), deskPos[0]+0.34, 0.67, deskPos[2]), 0.022, 0.022, 0.022), [0.15, 0.95, 0.45, 1], { emissive: 1.2 });
+
+      // Cables
+      drawMesh(cables.solNeg, mat4Identity(), [0.12, 0.15, 0.20, 1], { spec: 0.45 });
+      drawMesh(cables.solPos, mat4Identity(), [0.82, 0.14, 0.14, 1], { spec: 0.45 });
+      drawMesh(cables.jmpPos, mat4Identity(), [0.88, 0.16, 0.16, 1], { spec: 0.45 });
+      drawMesh(cables.jmpNeg, mat4Identity(), [0.14, 0.17, 0.22, 1], { spec: 0.45 });
+      drawMesh(cables.pvOutPos, mat4Identity(), [0.88, 0.16, 0.16, 1], { spec: 0.45 });
+      drawMesh(cables.pvOutNeg, mat4Identity(), [0.14, 0.17, 0.22, 1], { spec: 0.45 });
+      drawMesh(cables.earthWire, mat4Identity(), [0.12, 0.72, 0.30, 1], { spec: 0.40 });
+      drawMesh(cables.acInCord, mat4Identity(), [0.10, 0.13, 0.17, 1], { spec: 0.50 });
+      drawMesh(cables.acOutCord, mat4Identity(), [0.15, 0.22, 0.30, 1], { spec: 0.45 });
+
+      // Energy Pulses & Translucent Lid
+      gl.enable(gl.BLEND); gl.depthMask(false); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      if (state.sunOn) {
+        drawFlowPulses(cables.solPos, 5, 0.42, tSec, [1.0, 0.65, 0.15, 0.95], 0.048);
+        drawFlowPulses(cables.solNeg, 5, 0.42, 100 - tSec, [0.95, 0.55, 0.15, 0.75], 0.042);
+      }
+      if (state.sunOn && state.breakerOn) {
+        drawFlowPulses(cables.pvOutPos, 5, 0.45, tSec, [1.0, 0.75, 0.18, 0.95], 0.048);
+        drawFlowPulses(cables.pvOutNeg, 5, 0.45, 100 - tSec, [0.95, 0.60, 0.18, 0.75], 0.042);
+      }
+      if (state.surgeTimer > 0) {
+        drawFlowPulses(cables.solPos, 6, 1.35, tSec, [0.85, 0.55, 1.0, 1.0], 0.072);
+        drawFlowPulses(cables.jmpPos, 4, 1.55, tSec, [0.90, 0.60, 1.0, 1.0], 0.062);
+        drawFlowPulses(cables.earthWire, 6, 1.45, tSec, [0.35, 1.0, 0.55, 1.0], 0.072);
+      }
+      if (state.gridOn) drawFlowPulses(cables.acInCord, 4, 0.38, tSec, [0.25, 0.75, 1.0, 0.92], 0.046);
+      if (state.acOutOn) drawFlowPulses(cables.acOutCord, 4, 0.40, tSec, [0.25, 0.95, 0.55, 0.92], 0.045);
+
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      let mLid = mat4Translate(mat4RotateX(mat4Translate(mat4Identity(), boxX, boxY + 0.42, boxZ + 0.11), state.lidAngle * Math.PI / 180), 0, -0.42, 0.01);
+      drawMesh(geoBox, mat4Scale(mLid, 1.04, 0.84, 0.02), [0.06, 0.52, 0.96, 0.36], { spec: 0.9, shininess: 90 });
+
+      gl.depthMask(true); gl.disable(gl.BLEND);
+      updatePinPositions(vpMat, w, h);
+    }
+    requestAnimationFrame(render);
+  }
+
+  syncUIButtons();
+  selectPreset('overview');
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>

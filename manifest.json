@@ -1,0 +1,9 @@
+{
+  "name": "ITEL IESS-05K10N Install & 3D Flow",
+  "short_name": "Power Tank 3D",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "description": "Interactive 3D connection flow, wiring diagram, and installation checklist for ITEL IESS-05K10N Power Tank."
+}
